@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>女士手錶 ｜ 風尚腕錶</title>
+
+
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon.png">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-luxury sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">風尚<span>腕錶</span></a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#luxuryNav">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="luxuryNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">首頁</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">商品總覽</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown">商品分類</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="men.html">男士手錶</a></li>
+                            <li><a class="dropdown-item active" href="women.html">女士手錶</a></li>
+                            <li><a class="dropdown-item" href="smart.html">智慧手錶</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="login.html">會員登入</a></li>
+                    <li class="nav-item"><a class="nav-link" href="cart.html">購物車</a></li>
+                    <li class="nav-item"><a class="nav-link" href="game.html">經典時計</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">關於我們</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">聯絡資訊</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="luxury-page-header">
+        <div class="container text-center py-4 bg-dark text-white mb-4">
+            <h1>WOMEN'S COLLECTION</h1>
+            <p>女士知性系列</p>
+        </div>
+    </div>
+
+    <main class="container py-4">
+        <div class="row justify-content-center mb-4">
+            <div class="col-md-6">
+                <div class="input-group">
+                    <input type="text" id="searchInput" class="form-control" placeholder="搜尋女士優雅時計...">
+                    <button class="btn btn-dark" onclick="searchProducts()">搜尋</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4" id="productGrid"></div>
+    </main>
+
+    <div id="backToTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" style="cursor:pointer; position:fixed; bottom:30px; right:30px; background:#0F0F0F; color:#C5A880; width:45px; height:45px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(197,168,128,0.3); opacity:0; visibility:hidden; transition:all 0.4s ease; z-index:9999;" onmouseover="this.style.background='#C5A880'; this.style.color='#0F0F0F'" onmouseout="this.style.background='#0F0F0F'; this.style.color='#C5A880'">▲</div>
+
+<footer class="footer-luxury text-center">
+    <div class="container">
+        <h5>風尚腕錶</h5>
+        <p>Luxury Watch Collection</p>
+        <p class="footer-copyright mt-3" style="font-size: 0.75rem;">&copy; 2026 THLI All Rights Reserved.</p>
+    </div>
+</footer>
+    <script>
+        // 商品資料庫
+        const womenProducts = [
+            { id: 24, title: "晨霧白金（Morning Mist）", price: 460000, img: "https://images.unsplash.com/photo-1580226223521-5412ec88237a?q=80&w=1271&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" , desc: "以晨曦薄霧為靈感，搭配白金色錶殼與簡約錶盤設計，展現女性優雅柔美的氣質，適合日常與正式場合佩戴。"},
+            { id: 25, title: "北歐簡語（Nordic Minimal）", price: 245000, img: "https://images.unsplash.com/photo-1669978991207-0014fc0ca5a9?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" , desc: "承襲北歐極簡美學，以純淨線條與細膩工藝打造，低調而不失質感，展現現代女性的自信與品味。"},
+            { id: 26, title: "霧銀之境（Mist Silver）", price: 38000, img: "https://images.unsplash.com/photo-1639160697010-455b55f35b38?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", desc: "以北歐雪景為設計概念，採用純淨白色與銀色元素，呈現簡約且高雅的時尚風格，適合追求質感生活的女性。" },
+            { id: 27, title: "星語流光（Starlight Glow）", price: 56000, img: "https://images.unsplash.com/photo-1648278683364-875fa1ec366a?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", desc: "靈感來自夜空中的璀璨星光，細膩光澤與簡潔線條相互融合，低調中散發優雅魅力，展現女性獨特品味。" },
+            { id: 28, title: "琉光雅韻（Lumière Elegance）", price: 66200, img: "https://plus.unsplash.com/premium_photo-1728012217493-b0bfdc0c389a?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", desc: "將珠寶般的光澤融入腕錶設計，搭配細膩金屬工藝與簡潔刻度，打造兼具時尚與優雅的女士腕錶。" },
+            { id: 29, title: "晴嵐之戀（Sky Breeze）", price: 38900, img: "https://images.unsplash.com/photo-1586924198090-ad0051c6f6be?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", desc: "如微風拂過晴朗天空般自在純粹，透過簡潔俐落的設計語言，呈現現代女性獨立自信的生活態度。" },
+            { id: 30, title: "花漾晨語（Bloom Whisper）", price: 94200, img: "https://images.unsplash.com/photo-1605257729050-3b518b4821a5?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", desc: "柔和配色與纖細線條完美結合，展現女性細膩優雅的一面。適合作為日常穿搭與送禮首選。" }
+        ];
+
+        // 複製一份陣列用於篩選與渲染
+        let filteredProducts = [...womenProducts];
+
+        // 負責渲染畫面的函式
+        function renderProducts() {
+            const grid = document.getElementById("productGrid");
+            
+            if (filteredProducts.length === 0) {
+                grid.innerHTML = '<div class="col-12 text-center py-5 text-muted">沒有找到相關商品。</div>';
+                return;
+            }
+
+            let htmlContent = "";
+            for (let i = 0; i < filteredProducts.length; i++) {
+                let prod = filteredProducts[i];
+                // 找出該商品在原陣列的正確 index，確保購物車功能正常
+                let originalIndex = womenProducts.findIndex(p => p.id === prod.id);
+
+                let cardHtml = '<div class="col-md-6 col-lg-4 product-card" data-title="' + prod.title + '">';
+                cardHtml += '  <div class="card h-100 p-3 text-center">'; 
+                cardHtml += '    <div style="overflow:hidden; width:100%; height:250px;">';
+                cardHtml += '      <img src="' + prod.img + '" class="card-img-top" style="height:250px; width:100%; object-fit:cover; transition: transform 0.4s ease;" onmouseover="this.style.transform=\'scale(1.04)\'" onmouseout="this.style.transform=\'scale(1)\'">'; 
+                cardHtml += '    </div>';
+                cardHtml += '    <div class="card-body d-flex flex-column justify-content-between">';
+                cardHtml += '      <div>';
+                cardHtml += '        <h5 class="card-title fw-bold mt-2">' + prod.title + '</h5>';
+                cardHtml += '        <p class="text-muted small">' + prod.desc + '</p>'; 
+                cardHtml += '      </div>';
+                cardHtml += '      <div>';
+                cardHtml += '        <p class="text-danger fw-bold">NT$ ' + prod.price.toLocaleString() + '</p>';
+                cardHtml += '        <button class="btn btn-dark w-100" onclick="addToCart(' + originalIndex + ')">加入購物車</button>';
+                cardHtml += '      </div>';
+                cardHtml += '    </div>';
+                cardHtml += '  </div>';
+                cardHtml += '</div>';
+
+                htmlContent += cardHtml;
+            }
+            grid.innerHTML = htmlContent;
+        }
+
+        // 搜尋功能（整合與 products.html 相同的資料篩選邏輯）
+        function searchProducts() {
+            let query = document.getElementById("searchInput").value.toUpperCase().trim();
+            
+            // 資料過濾
+            filteredProducts = womenProducts.filter(prod => prod.title.toUpperCase().includes(query));
+            
+            // 重新渲染
+            renderProducts();
+        }
+
+        // 監聽 Enter 鍵
+        document.getElementById("searchInput").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                searchProducts();
+            }
+        });
+
+        // 頁面初次載入時的初始化渲染
+        renderProducts();
+
+        // 加入購物車功能
+        function addToCart(index) {
+            let targetProduct = womenProducts[index];
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            let existingItem = cart.find(item => item.title === targetProduct.title);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    title: targetProduct.title,
+                    price: targetProduct.price,
+                    img: targetProduct.img,
+                    quantity: 1
+                });
+            }
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+            if (confirm("【" + targetProduct.title + "】已加入購物車！\n是否立即前往購物車結帳？")) {
+                window.location.href = 'cart.html';
+            }
+        }
+
+        // 控制回到頂部按鈕漸顯/漸隱
+        window.addEventListener("scroll", function() {
+            let btn = document.getElementById("backToTopBtn");
+            if (window.scrollY > 300) {
+                btn.style.opacity = "1";
+                btn.style.visibility = "visible";
+            } else {
+                btn.style.opacity = "0";
+                btn.style.visibility = "hidden";
+            }
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品總覽 ｜ 風尚腕錶</title>
+
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon.png">
+
+    <!-- Bootstrap 5.3.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Playfair+Display:wght@500;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- 外部樣式表 -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* 簡單修飾 Bootstrap 分頁按鈕顏色，維持品牌高質感 */
+        .pagination .page-link {
+            color: #333;
+            border-color: #dee2e6;
+        }
+        .pagination .page-item.active .page-link {
+            background-color: #333;
+            border-color: #333;
+            color: #fff;
+        }
+        .pagination .page-link:focus {
+            box-shadow: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 導覽列 -->
+    <nav class="navbar navbar-expand-lg navbar-luxury sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">風尚<span>腕錶</span></a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#luxuryNav">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="luxuryNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">首頁</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="products.html">商品總覽</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">商品分類</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="men.html">男士手錶</a></li>
+                            <li><a class="dropdown-item" href="women.html">女士手錶</a></li>
+                            <li><a class="dropdown-item" href="smart.html">智慧手錶</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="login.html">會員登入</a></li>
+                    <li class="nav-item"><a class="nav-link" href="cart.html">購物車</a></li>
+                    <li class="nav-item"><a class="nav-link" href="game.html">經典時計</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">關於我們</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">聯絡資訊</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 頂部頁面大標題 -->
+    <div class="luxury-page-header">
+        <div class="container">
+            <h1>ALL WATCHES</h1>
+            <p>商品總覽</p>
+        </div>
+    </div>
+
+    <!-- 主要商品展示區 -->
+    <main class="container py-5">
+        <div class="row justify-content-center mb-5">
+            <div class="col-md-6 col-lg-5">
+                <div class="input-group">
+                    <input type="text" id="searchInput" class="form-control rounded-0 border-secondary-subtle py-2 px-3 bg-white" placeholder="搜尋精緻時計..." style="font-size: 0.9rem; letter-spacing: 1px;">
+                    <!-- 修正：將原本的 onclick 改為直接觸發 searchProducts() 重新計算分頁 -->
+                    <button class="btn btn-luxury-dark border-0 px-4" onclick="searchProducts()">搜尋</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 商品格網結構 (透過 JS 自動渲染) -->
+        <div class="row g-4" id="productGrid"></div>
+
+        <!-- 新增：分頁按鈕容器 -->
+        <nav aria-label="商品分頁導覽" class="mt-5">
+            <ul class="pagination justify-content-center" id="paginationContainer"></ul>
+        </nav>
+    </main>
+
+    <!-- 回到頂部按鈕 -->
+    <div id="backToTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">▲</div>
+
+    <!-- 頁尾 -->
+<footer class="footer-luxury text-center">
+    <div class="container">
+        <h5>風尚腕錶</h5>
+        <p>Luxury Watch Collection</p>
+        <p class="footer-copyright mt-3" style="font-size: 0.75rem;">&copy; 2026 THLI All Rights Reserved.</p>
+    </div>
+</footer>
+    <!-- JavaScript 邏輯控制 -->
+    <script>
+        // 嚴格定義的商品資料陣列（此處手動增加至 12 筆以便測試分頁效果）
+        const products = [
+            { id: 1, title: "尊爵金晶機械錶", price: 128000, img: "https://images.unsplash.com/photo-1588840437680-2706a4222709?q=80&w=1256&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" },
+            { id: 2, title: "典雅永恆皮革錶", price: 46000, img: "https://images.unsplash.com/photo-1596432574903-8861467eaca5?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" },
+            { id: 3, title: "璀璨流金鑽石微刻錶", price: 235000, img: "https://images.unsplash.com/photo-1585679212204-355a6966bf9a?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" },
+            { id: 4, title: "航海家極光潛水機械錶", price: 89000, img: "https://images.unsplash.com/photo-1728437115386-9c140e114e77?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" },
+            { id: 5, title: "極簡北歐白金石英錶", price: 28000, img: "https://images.unsplash.com/photo-1669621952722-4eb9d749b403?q=80&w=686&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" },
+            { id: 6, title: "鈦金智馭全功能心率錶", price: 32000, img: "https://images.unsplash.com/photo-1610395219791-21b0353e43cb?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" },
+            { id: 7, title: "尊爵金晶機械錶二代", price: 138000, img: "https://images.unsplash.com/photo-1668247388966-fc239dc2a5c4?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" },
+            { id: 8, title: "典雅永恆藍調皮革錶", price: 48000, img: "https://images.unsplash.com/photo-1567009729734-8b08fb99f471?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" },
+            { id: 9, title: "經典復刻紳士腕錶", price: 55000, img: "https://images.unsplash.com/photo-1580735053636-88ea2dd2eec7?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" },
+            { id: 10, title: "深海潛將曜石黑機械錶", price: 95000, img: "https://images.unsplash.com/photo-1624522032510-44b9b792d2a9?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" },
+            { id: 11, title: "風暴先鋒越野腕錶", price: 295000, img: "https://images.unsplash.com/photo-1639160739986-a481abdc1f44?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" },
+            { id: 12, title: "北境流光石英腕錶", price: 377000, img: "https://images.unsplash.com/photo-1638538379683-5274b1f6534e?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" },
+            { id: 13, title: "雪境流光白鋼腕錶", price: 861000, img: "https://images.unsplash.com/photo-1615357291590-534b23453de2?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" },
+            { id: 14, title: "龍騰世紀經典機械錶", price: 795000, img: "https://images.unsplash.com/photo-1580287017488-706e4d7598a1?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" },
+            { id: 15, title: "未來智感運動心率錶", price: 375000, img: "https://images.unsplash.com/photo-1762768722543-289c49f0050a?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" }
+        ];
+
+        // --- 分頁核心變數 ---
+        let filteredProducts = [...products]; // 儲存目前符合搜尋條件的商品
+        const itemsPerPage = 9;               // 每頁顯示 9 項
+        let currentPage = 1;                  // 當前頁碼
+
+        // 渲染商品與分頁按鈕的函數
+        function renderPage() {
+            const grid = document.getElementById("productGrid");
+            
+            // 1. 計算目前頁面要顯示的商品範圍
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const pageItems = filteredProducts.slice(startIndex, endIndex);
+
+            // 2. 渲染商品 HTML
+            if (pageItems.length === 0) {
+                grid.innerHTML = `<div class="col-12 text-center py-5 text-muted">沒有找到相關商品。</div>`;
+            } else {
+                grid.innerHTML = pageItems.map((prod) => {
+                    // 在原始 products 陣列中尋找對應的正確索引值，確保購物車功能不受搜尋/分頁影響
+                    const originalIndex = products.findIndex(p => p.id === prod.id);
+                    return `
+                        <div class="col-md-6 col-lg-4 product-card">
+                            <div class="luxury-card h-100 d-flex flex-column justify-content-between" style="border: 1px solid #eaeaea; background: #fff; padding: 15px;">
+                                <div class="card-img-wrap" style="overflow:hidden; height:280px; display:flex; align-items:center; justify-content:center; background:#f9f9f9;">
+                                    <img src="${prod.img}" alt="${prod.title}" style="max-width:100%; max-height:100%; object-fit:cover;">
+                                </div>
+                                <div class="card-body pt-3 d-flex flex-column justify-content-end">
+                                    <h5 class="card-title text-dark fw-bold mb-2" style="font-size:1.1rem;">${prod.title}</h5>
+                                    <p class="price mb-3 text-secondary fw-semibold">NT$ ${prod.price.toLocaleString()}</p>
+                                    <button class="btn btn-luxury btn-sm w-100 text-uppercase py-2" onclick="addToCart(${originalIndex})">加入購物車</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // 3. 渲染分頁按鈕
+            renderPaginationControls();
+        }
+
+        // 動態渲染分頁按鈕控制項
+        function renderPaginationControls() {
+            const paginationContainer = document.getElementById("paginationContainer");
+            const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
+            
+            // 如果總頁數小於或等於 1 頁，隱藏分頁列
+            if (totalPages <= 1) {
+                paginationContainer.innerHTML = "";
+                return;
+            }
+
+            let paginationHtml = "";
+
+            // 「上一頁」按鈕
+            paginationHtml += `
+                <li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
+                    <a class="page-link" href="#" onclick="changePage(${currentPage - 1}); return false;">&laquo;</a>
+                </li>
+            `;
+
+            // 頁碼按鈕
+            for (let i = 1; i <= totalPages; i++) {
+                paginationHtml += `
+                    <li class="page-item ${currentPage === i ? 'active' : ''}">
+                        <a class="page-link" href="#" onclick="changePage(${i}); return false;">${i}</a>
+                    </li>
+                `;
+            }
+
+            // 「下一頁」按鈕
+            paginationHtml += `
+                <li class="page-item ${currentPage === totalPages ? 'disabled' : ''}">
+                    <a class="page-link" href="#" onclick="changePage(${currentPage + 1}); return false;">&raquo;</a>
+                </li>
+            `;
+
+            paginationContainer.innerHTML = paginationHtml;
+        }
+
+        // 切換頁面函數
+        function changePage(page) {
+            const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
+            if (page < 1 || page > totalPages) return;
+            
+            currentPage = page;
+            renderPage();
+            // 切換頁面後自動滾動回商品區上方
+            document.getElementById("productGrid").scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 搜尋功能（整合分頁控制）
+        function searchProducts() {
+            const query = document.getElementById("searchInput").value.toUpperCase().trim();
+            
+            // 篩選符合條件的商品
+            filteredProducts = products.filter(prod => prod.title.toUpperCase().includes(query));
+            
+            // 搜尋後重設回到第一頁
+            currentPage = 1; 
+            renderPage();
+        }
+
+        // 監聽搜尋框的 Enter 鍵，優化使用者體驗
+        document.getElementById("searchInput").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                searchProducts();
+            }
+        });
+
+        // 頁面初次載入時執行初始化渲染
+        renderPage();
+
+        // 加入購物車核心函式
+        function addToCart(index) {
+            const targetProduct = products[index];
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            let existingItem = cart.find(item => item.title === targetProduct.title);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    title: targetProduct.title,
+                    price: targetProduct.price,
+                    img: targetProduct.img,
+                    quantity: 1
+                });
+            }
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+            
+            if (confirm(`【${targetProduct.title}】已加入購物車！\n是否立即前往購物車結帳？`)) {
+                window.location.href = 'cart.html';
+            }
+        }
+
+        // 回到頂部按鈕邏輯
+        const btn = document.getElementById("backToTopBtn");
+        window.addEventListener("scroll", () => {
+            if (window.scrollY > 300) {
+                btn.classList.add("show");
+            } else {
+                btn.classList.remove("show");
+            }
+        });
+    </script>
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

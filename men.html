@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>男士手錶 ｜ 風尚腕錶</title>
+    
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon.png">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-luxury sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">風尚<span>腕錶</span></a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#luxuryNav">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="luxuryNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">首頁</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">商品總覽</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown">商品分類</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item active" href="men.html">男士手錶</a></li>
+                            <li><a class="dropdown-item" href="women.html">女士手錶</a></li>
+                            <li><a class="dropdown-item" href="smart.html">智慧手錶</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="login.html">會員登入</a></li>
+                    <li class="nav-item"><a class="nav-link" href="cart.html">購物車</a></li>
+                    <li class="nav-item"><a class="nav-link" href="game.html">經典時計</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">關於我們</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">聯絡資訊</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="luxury-page-header">
+        <div class="container text-center py-4 bg-dark text-white mb-4">
+            <h1>MEN'S COLLECTION</h1>
+            <p>男士手錶系列</p>
+        </div>
+    </div>
+
+    <main class="container py-4">
+        <div class="row justify-content-center mb-4">
+            <div class="col-md-6">
+                <div class="input-group">
+                    <input type="text" id="searchInput" class="form-control" placeholder="搜尋男士傲骨時計...">
+                    <button class="btn btn-dark" onclick="searchProducts()">搜尋</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4" id="productGrid"></div>
+    </main>
+
+    <div id="backToTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" style="cursor:pointer; position:fixed; bottom:30px; right:30px; background:#0F0F0F; color:#C5A880; width:45px; height:45px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(197,168,128,0.3); opacity:0; visibility:hidden; transition:all 0.4s ease; z-index:9999;" onmouseover="this.style.background='#C5A880'; this.style.color='#0F0F0F'" onmouseout="this.style.background='#0F0F0F'; this.style.color='#C5A880'">▲</div>
+
+<footer class="footer-luxury text-center">
+    <div class="container">
+        <h5>風尚腕錶</h5>
+        <p>Luxury Watch Collection</p>
+        <p class="footer-copyright mt-3" style="font-size: 0.75rem;">&copy; 2026 THLI All Rights Reserved.</p>
+    </div>
+</footer>
+
+    <script>
+        // 商品資料庫
+        const menProducts = [
+            { id: 16, title: "北境之鋒(Nordic Edge)", price: 178000, img: "https://images.unsplash.com/photo-1619976442556-210d9a914669?q=80&w=765&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", desc: "融合北歐極簡設計與現代都會風格，以銳利線條與純淨配色打造低調奢華感。精準石英機芯提供穩定走時，是商務人士的理想選擇。" },
+            { id: 17, title: "曜石尊爵(Obsidian Prestige)", price: 90000, img: "https://images.unsplash.com/photo-1710671544323-8e448efa283e?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", desc: "靈感來自黑曜石的深邃質感，沉穩黑色錶盤搭配銀色錶殼，彰顯成熟男性的非凡氣度。無論正式會議或社交場合皆能輕鬆駕馭。" },
+            { id: 18, title: "蒼穹之境(Skyrealm)", price: 89000, img: "https://images.unsplash.com/photo-1659461278684-68963aa3162f?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", desc: "以遼闊天際為設計概念，透過簡潔刻度與超薄錶身展現現代美學。輕盈舒適的佩戴體驗，適合追求品味生活的都會男性。" },
+            { id: 19, title: "鋒尚時刻(Prime Edge)", price: 752000, img: "https://images.unsplash.com/photo-1637819932930-eefe760a029f?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", desc: "專為重視效率與質感的男性打造，融合簡約設計與精密工藝。俐落的外觀設計能輕鬆搭配西裝、襯衫及休閒服飾。" },
+            { id: 20, title: "寂光銀影(Silver Shadow)", price: 8550000, img: "https://images.unsplash.com/photo-1619134778706-7015533a6150?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", desc: "銀白色調搭配極簡錶盤，營造低調而不失個性的視覺風格。簡潔線條與細膩質感完美詮釋現代男士的從容態度。" },
+            { id: 21, title: "御辰經典(Royal Chrono)", price: 624000, img: "https://images.unsplash.com/photo-1608106001725-2ebbc2b2a9a9?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", desc: "承襲經典腕錶美學，以精緻比例與優雅細節打造歷久彌新的設計。適合追求穩重氣質與高質感穿搭的男性。" },
+            { id: 22, title: "晨鋒銀曜(Silver Dawn)", price: 732500, img: "https://images.unsplash.com/photo-1751437715301-4030182f4606?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", desc: "靈感來自晨曦照耀金屬的光澤，透過簡約設計呈現俐落時尚感。高精準石英機芯讓時間掌握更加可靠。" },
+            { id: 23, title: "峰岳之魂(Summit Soul)", price: 7717000, img: "https://images.unsplash.com/photo-1751437830302-b44a54b355b6?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", desc: "以高山峻嶺的堅毅精神為核心，展現男性勇於挑戰與追求卓越的態度。沉穩外觀與實用性能兼備，適合各種場合佩戴。" }
+        ];
+
+        // 複製一份陣列用於篩選與渲染
+        let filteredProducts = [...menProducts];
+
+        // 負責渲染畫面的函式
+        function renderProducts() {
+            const grid = document.getElementById("productGrid");
+            
+            if (filteredProducts.length === 0) {
+                grid.innerHTML = '<div class="col-12 text-center py-5 text-muted">沒有找到相關商品。</div>';
+                return;
+            }
+
+            let htmlContent = "";
+            for (let i = 0; i < filteredProducts.length; i++) {
+                let prod = filteredProducts[i];
+                // 找出該商品在原陣列的正確 index，確保購物車功能正常
+                let originalIndex = menProducts.findIndex(p => p.id === prod.id);
+
+                let cardHtml = '<div class="col-md-6 col-lg-4 product-card" data-title="' + prod.title + '">';
+                cardHtml += '  <div class="card h-100 p-3 text-center">'; 
+                cardHtml += '    <div style="overflow:hidden; width:100%; height:250px;">';
+                cardHtml += '      <img src="' + prod.img + '" class="card-img-top" style="height:250px; width:100%; object-fit:cover; transition: transform 0.4s ease;" onmouseover="this.style.transform=\'scale(1.04)\'" onmouseout="this.style.transform=\'scale(1)\'">'; 
+                cardHtml += '    </div>';
+                cardHtml += '    <div class="card-body d-flex flex-column justify-content-between">';
+                cardHtml += '      <div>';
+                cardHtml += '        <h5 class="card-title fw-bold mt-2">' + prod.title + '</h5>';
+                cardHtml += '        <p class="text-muted small">' + prod.desc + '</p>'; 
+                cardHtml += '      </div>';
+                cardHtml += '      <div>';
+                cardHtml += '        <p class="text-danger fw-bold">NT$ ' + prod.price.toLocaleString() + '</p>';
+                cardHtml += '        <button class="btn btn-dark w-100" onclick="addToCart(' + originalIndex + ')">加入購物車</button>';
+                cardHtml += '      </div>';
+                cardHtml += '    </div>';
+                cardHtml += '  </div>';
+                cardHtml += '</div>';
+
+                htmlContent += cardHtml;
+            }
+            grid.innerHTML = htmlContent;
+        }
+
+        // 搜尋功能（整合與 products.html 相同的資料篩選邏輯）
+        function searchProducts() {
+            let query = document.getElementById("searchInput").value.toUpperCase().trim();
+            
+            // 資料過濾
+            filteredProducts = menProducts.filter(prod => prod.title.toUpperCase().includes(query));
+            
+            // 重新渲染
+            renderProducts();
+        }
+
+        // 監聽 Enter 鍵
+        document.getElementById("searchInput").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                searchProducts();
+            }
+        });
+
+        // 頁面初次載入時的初始化渲染
+        renderProducts();
+
+        // 加入購物車功能
+        function addToCart(index) {
+            let targetProduct = menProducts[index];
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            let existingItem = cart.find(item => item.title === targetProduct.title);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    title: targetProduct.title,
+                    price: targetProduct.price,
+                    img: targetProduct.img,
+                    quantity: 1
+                });
+            }
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+            if (confirm("【" + targetProduct.title + "】已加入購物車！\n是否立即前往購物車結帳？")) {
+                window.location.href = 'cart.html';
+            }
+        }
+
+        // 控制回到頂部按鈕漸顯/漸隱
+        window.addEventListener("scroll", function() {
+            let btn = document.getElementById("backToTopBtn");
+            if (window.scrollY > 300) {
+                btn.style.opacity = "1";
+                btn.style.visibility = "visible";
+            } else {
+                btn.style.opacity = "0";
+                btn.style.visibility = "hidden";
+            }
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

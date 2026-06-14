@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="h-100">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>聯絡資訊 ｜ 風尚腕錶</title>
+
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon.png">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Playfair+Display:wght@500;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .info-card { background-color: var(--luxury-dark); color: rgba(255, 255, 255, 0.7); }
+        .info-card h4 { color: var(--luxury-gold); font-family: 'Playfair Display', serif; letter-spacing: 2px; }
+        .info-item { font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 20px; }
+        
+        /* CSS 終極解決方案：
+           1. 將輸入框字體強制換成支援大小寫的 Montserrat 與系統字體，避開全大寫字體 Cinzel。
+           2. 徹底洗掉所有可能的大寫樣式。
+        */
+        input, textarea, .form-control {
+            font-family: 'Montserrat', "Helvetica Neue", Arial, "Noto Sans TC", "Microsoft JhengHei", sans-serif !important;
+            text-transform: none !important;
+            font-variant: normal !important;
+        }
+
+        /* 順便確保按鈕文字不會被強制轉大寫 */
+        button, .btn {
+            text-transform: none !important;
+        }
+    </style>
+</head>
+<body class="d-flex flex-column h-100">
+
+    <nav class="navbar navbar-expand-lg navbar-luxury sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">風尚<span>腕錶</span></a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#luxuryNav">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="luxuryNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">首頁</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">商品總覽</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">商品分類</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="men.html">男士手錶</a></li>
+                            <li><a class="dropdown-item" href="women.html">女士手錶</a></li>
+                            <li><a class="dropdown-item" href="smart.html">智慧手錶</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="login.html">會員登入</a></li>
+                    <li class="nav-item"><a class="nav-link" href="cart.html">購物車</a></li>
+                    <li class="nav-item"><a class="nav-link" href="game.html">經典時計</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">關於我們</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="contact.html">聯絡資訊</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="luxury-page-header">
+        <div class="container">
+            <h1>CONTACT US</h1>
+            <p>與我們聯繫</p>
+        </div>
+    </div>
+
+    <main class="container py-5 my-auto">
+        <div class="row g-5">
+            <div class="col-lg-7">
+                <div class="bg-white p-5 shadow-sm border border-light">
+                    <h4 class="mb-4 text-dark" style="font-family: 'Playfair Display', serif; letter-spacing: 2px;">尊榮留言諮詢</h4>
+                    <form id="consultationForm">
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label small text-muted">姓名</label>
+                                <input type="text" class="form-control rounded-0 border-secondary-subtle" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small text-muted">電子信箱</label>
+                                <input type="email" class="form-control rounded-0 border-secondary-subtle" required>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label small text-muted">留言內容</label>
+                            <textarea class="form-control rounded-0 border-secondary-subtle" rows="5" placeholder="請輸入您想詢問的珍品時計細節..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-luxury-dark px-5">送出諮詢表單</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="info-card p-5 h-100 d-flex flex-column justify-content-center shadow-sm">
+                    <h4>風尚腕錶 旗艦概念店</h4>
+                    <hr class="border-secondary opacity-30 my-4">
+                    <div class="info-body">
+                        <p class="info-item">📍 &nbsp;台北市萬華區腕錶路 17 號</p>
+                        <p class="info-item">☎ &nbsp;(02) 0323-1030</p>
+                        <p class="info-item">✉ &nbsp;thli0717@watchstore.com</p>
+                        <p class="info-item mb-0">⏰ &nbsp;週一至週日 10:00 - 22:00 (預約制 VIP尊榮服務)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+<footer class="footer-luxury text-center">
+    <div class="container">
+        <h5>風尚腕錶</h5>
+        <p>Luxury Watch Collection</p>
+        <p class="footer-copyright mt-3" style="font-size: 0.75rem;">&copy; 2026 THLI All Rights Reserved.</p>
+    </div>
+</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // 假回應與表單清空邏輯
+        document.getElementById('consultationForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            alert('感謝您的諮詢！您的訊息已成功傳送至尊榮客服中心，我們將於 24 小時內指派專人與您聯繫。');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

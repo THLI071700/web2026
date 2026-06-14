@@ -1,0 +1,308 @@
+/* ==========================================================================
+   風尚腕錶 高級奢華全域樣式表 (css/style.css) - 精簡優化版
+   ========================================================================== */
+
+:root {
+    --luxury-gold: #C5A880;     /* 香檳霧金 */
+    --luxury-dark: #0F0F0F;     /* 曜石深黑 */
+    --luxury-charcoal: #1C1C1A; /* 紳士碳黑 */
+    --luxury-bg: #FBFBFA;       /* 絲綢暖白 */
+    --luxury-text: #2C2C2A;     /* 深邃灰黑 */
+    --luxury-muted: #8A8A85;    /* 曜岩霧灰 */
+}
+
+body {
+    font-family: 'Cinzel', 'Playfair Display', 'Montserrat', sans-serif;
+    background-color: var(--luxury-bg);
+    color: var(--luxury-text);
+    overflow-x: hidden;
+    letter-spacing: 0.06em;
+}
+
+/* ==========================================================================
+   高級感導覽列
+   ========================================================================== */
+.navbar-luxury {
+    background: rgba(15, 15, 15, 0.95) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(197, 168, 128, 0.2);
+    padding: 20px 0;
+    transition: all 0.4s ease;
+}
+
+.navbar-luxury .navbar-brand {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.6rem;
+    color: #FFFFFF !important;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.navbar-luxury .navbar-brand span {
+    color: var(--luxury-gold);
+}
+
+.navbar-luxury .nav-link {
+    color: rgba(255, 255, 255, 0.7) !important;
+    font-size: 0.9rem;
+    padding: 8px 16px !important;
+    letter-spacing: 2px;
+    transition: color 0.3s ease;
+}
+
+.navbar-luxury .nav-link:hover,
+.navbar-luxury .nav-link.active {
+    color: var(--luxury-gold) !important;
+}
+
+.navbar-luxury .dropdown-menu {
+    background-color: var(--luxury-dark);
+    border: 1px solid rgba(197, 168, 128, 0.2);
+    border-radius: 0;
+    margin-top: 15px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.navbar-luxury .dropdown-item {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.85rem;
+    padding: 12px 24px;
+    letter-spacing: 2px;
+}
+
+.navbar-luxury .dropdown-item:hover {
+    background: rgba(197, 168, 128, 0.1);
+    color: var(--luxury-gold);
+}
+
+/* ==========================================================================
+   奢華流線按鈕
+   ========================================================================== */
+.btn-luxury {
+    background: transparent;
+    border: 1px solid var(--luxury-gold);
+    color: var(--luxury-gold);
+    border-radius: 0;
+    padding: 12px 35px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    transition: all 0.4s ease;
+}
+
+.btn-luxury:hover {
+    background: var(--luxury-gold);
+    color: var(--luxury-dark);
+    box-shadow: 0 5px 20px rgba(197, 168, 128, 0.2);
+}
+
+.btn-luxury-dark {
+    background: var(--luxury-dark);
+    border: 1px solid var(--luxury-dark);
+    color: #FFFFFF;
+    border-radius: 0;
+    padding: 12px 35px;
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    transition: all 0.4s ease;
+}
+
+.btn-luxury-dark:hover {
+    background: var(--luxury-gold);
+    border-color: var(--luxury-gold);
+    color: var(--luxury-dark);
+}
+
+/* ==========================================================================
+   頁面精緻大標題區
+   ========================================================================== */
+.luxury-page-header {
+    background: var(--luxury-dark);
+    padding: 90px 0;
+    text-align: center;
+    border-bottom: 1px solid rgba(197, 168, 128, 0.15);
+}
+
+.luxury-page-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: #FFFFFF;
+    font-weight: 600;
+    letter-spacing: 6px;
+    margin-bottom: 10px;
+}
+
+.luxury-page-header p {
+    color: var(--luxury-gold);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+}
+
+/* ==========================================================================
+   頂級奢華商品卡格網（完美等高、懸停放大特效）
+   ========================================================================== */
+.product-card {
+    display: flex;
+}
+
+.luxury-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    background: #FFFFFF;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.02);
+    transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    overflow: hidden;
+}
+
+.luxury-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.06);
+}
+
+/* 圖片等比例裁剪容器 */
+.card-img-wrap {
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: #F5F5F3;
+}
+
+/* 碰到商品（ luxury-card 懸停）圖片放大 6% 特效 */
+.luxury-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.luxury-card:hover img {
+    transform: scale(1.06);
+}
+
+/* 商品文字與排版 */
+.luxury-card .card-body {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 25px;
+    text-align: center;
+}
+
+.luxury-card .card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--luxury-dark);
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    
+    /* 限制多行行數並自動省略（...） */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    line-clamp: 2;
+    overflow: hidden;
+    height: 2.7rem;
+}
+
+.luxury-card .price {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--luxury-gold);
+    letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   跑馬燈公告欄動畫設定
+   ========================================================================== */
+.notice-banner {
+    background: var(--luxury-charcoal);
+    color: var(--luxury-gold);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    padding: 12px 0;
+    overflow: hidden;
+}
+
+.marquee-content {
+    display: inline-block;
+    white-space: nowrap;
+    padding-left: 100%;
+    animation: marquee 18s linear infinite;
+}
+
+.notice-banner:hover .marquee-content {
+    animation-play-state: paused;
+}
+
+@keyframes marquee {
+    100% { transform: translate3d(-100%, 0, 0); }
+}
+
+/* ==========================================================================
+   高級感頁尾與回到頂部按鈕
+   ========================================================================== */
+.footer-luxury {
+    background: var(--luxury-dark);
+    color: rgba(255, 255, 255, 0.6);
+    padding: 50px 0;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    border-top: 1px solid rgba(197, 168, 128, 0.1);
+}
+
+
+/* 設定版權文字的顏色 */
+.footer-luxury .footer-copyright {
+    color: rgba(247, 231, 206, 0.7) !important; /* 👈 這裡可以自由調整你想要的顏色 */
+}
+
+
+.footer-luxury h5 {
+    font-family: 'Playfair Display', serif;
+    color: #FFFFFF;
+    font-size: 1.3rem;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+}
+
+.footer-luxury p {
+    margin-bottom: 5px;
+}
+
+#backToTopBtn {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    width: 45px;
+    height: 45px;
+    background: var(--luxury-dark);
+    border: 1px solid rgba(197, 168, 128, 0.3);
+    color: var(--luxury-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+    z-index: 9999;
+}
+
+#backToTopBtn.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+#backToTopBtn:hover {
+    background: var(--luxury-gold);
+    color: var(--luxury-dark);
+}
+
+
+
